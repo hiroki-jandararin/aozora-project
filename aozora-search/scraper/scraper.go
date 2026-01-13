@@ -25,6 +25,8 @@ type Entry struct {
 	ZipURL   string
 }
 
+var pageURLFormat = "https:aozora.gr/cards/%s/card%s.html"
+
 func FindEntries(siteURL string) ([]Entry, error) {
 	doc, err := goquery.NewDocument(siteURL)
 	if err != nil {
@@ -40,7 +42,7 @@ func FindEntries(siteURL string) ([]Entry, error) {
 			return
 		}
 		title := elem.Text()
-		pageURL := fmt.Sprintf("https://www.aozora.gr.jp/cards/%s/card%s.html", token[1], token[2])
+		pageURL := fmt.Sprintf(pageURLFormat, token[1], token[2])
 		author, zipURL := findAuthorAndZipURL(pageURL)
 		if zipURL != "" {
 			entries = append(entries, Entry{
